@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<title>LUMA — Social Media Management Landing Page Sample</title>
+<meta name="description" content="Strategy, content, posting, community and reporting for brands that need a small but mighty team, without hiring one." />
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+:root{--bg:#0b0b0f;--panel:#17171d;--panel2:#1e1e26;--muted:#b9b9c4;--dim:#8f8f9c;--pink:#ff5c7a;--pink2:#ff8fa3;--violet:#8b7cff;--amber:#ffb86b;--line:rgba(255,255,255,.1);--shadow:0 24px 60px rgba(0,0,0,.45)}
+body{margin:0;background:var(--bg);color:#fff;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}::selection{background:var(--pink);color:#111}
+.ambient{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(900px 520px at 85% -5%,rgba(255,92,122,.28),transparent 60%),radial-gradient(800px 520px at -10% 22%,rgba(139,124,255,.22),transparent 60%),radial-gradient(700px 500px at 55% 105%,rgba(255,184,107,.12),transparent 60%),#0b0b0f}
+.ambient::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.sample-bar{background:linear-gradient(90deg,#ff5c7a,#ff8a5c);color:#171016;text-align:center;font-size:13.5px;font-weight:700;padding:9px 16px}
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:rgba(11,11,15,.72);border-bottom:1px solid var(--line)}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:16px;padding-bottom:16px}
+.logo{font-size:30px;font-weight:800;letter-spacing:.05em;line-height:1;margin-right:-.05em;white-space:nowrap;text-shadow:0 0 14px rgba(255,255,255,.75),0 0 34px rgba(255,255,255,.45),0 3px 10px rgba(255,255,255,.5)}
+.logo .dot{color:var(--pink);text-shadow:0 0 16px rgba(255,92,122,.9)}
+nav{display:flex;gap:30px;font-size:15.5px;font-weight:600;color:var(--muted)}
+nav a{position:relative;border-radius:6px;text-decoration:none;transition:color .2s ease,transform .2s ease,text-shadow .2s ease}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:999px;background:linear-gradient(90deg,var(--pink),#ff8a5c);box-shadow:0 0 12px rgba(255,92,122,.65);transform:scaleX(0);transform-origin:left;transition:transform .22s ease}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:14px 30px;border-radius:999px;border:0;cursor:pointer;font:inherit;font-size:17px;font-weight:700;text-decoration:none;white-space:nowrap;transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease,border-color .2s ease,color .2s ease,filter .2s ease}
+.btn-pink{background:linear-gradient(115deg,#ff5c7a,#ff7a59 38%,#ff5c8a 68%,#ff8a5c);background-size:220% 220%;background-position:0% 50%;color:#171016;box-shadow:0 12px 32px rgba(255,92,122,.35);animation:pinkFlow 7s ease-in-out infinite alternate}
+@keyframes pinkFlow{from{background-position:0% 50%}to{background-position:100% 50%}}
+.btn-ghost{background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.22)}
+.btn-black{background:#111;color:#fff}.btn-white{background:#fff;color:#111}
+.btn-sm{min-height:46px;padding:11px 24px;font-size:15.5px}
+.btn .arr{transition:transform .2s ease}
+.hero{padding:74px 0 30px;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;margin:0 0 24px;padding:9px 16px;border:1px solid rgba(255,143,163,.45);border-radius:999px;background:rgba(255,92,122,.1);color:var(--pink2);font-size:13.5px;font-weight:700;letter-spacing:.14em}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 12px var(--pink);animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.45);opacity:.65}}
+h1{margin:0;font-size:clamp(44px,6vw,76px);font-weight:900;line-height:1.04;letter-spacing:-.025em}
+h1 .grad{background:linear-gradient(92deg,#ff5c7a,#ff8a5c 48%,#ffb86b);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .glow{text-shadow:0 0 34px rgba(255,255,255,.35)}
+.subtext{margin:26px 0 0;max-width:560px;color:#d6d6de;font-size:clamp(18px,2.2vw,22px);line-height:1.55}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.hero-note{margin:18px 0 0;color:var(--dim);font-size:14.5px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 0;padding:0;list-style:none}
+.chips li{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:14px;font-weight:600}
+.stage{position:relative;min-height:560px}
+.ring{position:absolute;inset:6% 2%;border:1.5px dashed rgba(255,255,255,.16);border-radius:50%;animation:spin 46s linear infinite}
+.ring::before,.ring::after{content:"";position:absolute;width:12px;height:12px;border-radius:50%}
+.ring::before{top:6%;left:16%;background:var(--pink);box-shadow:0 0 18px var(--pink)}
+.ring::after{bottom:9%;right:11%;background:var(--amber);box-shadow:0 0 18px var(--amber)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.phone{position:absolute;left:50%;top:50%;width:min(300px,72vw);background:#14141a;border:1px solid rgba(255,255,255,.16);border-radius:40px;padding:14px;box-shadow:var(--shadow),0 0 70px rgba(255,92,122,.22);animation:floaty 7s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translate(-58%,-52%) rotate(-5deg)}50%{transform:translate(-58%,-56%) rotate(-3.6deg)}}
+.phone-screen{border-radius:29px;overflow:hidden;background:#1b1b23}
+.post-art{height:300px;position:relative;background:radial-gradient(180px 180px at 78% 18%,rgba(255,184,107,.95),transparent 62%),radial-gradient(260px 260px at 12% 88%,rgba(139,124,255,.9),transparent 65%),linear-gradient(150deg,#ff5c7a,#b04dff 58%,#3d2b8f)}
+.post-art::before{content:"";position:absolute;width:150px;height:150px;border:22px solid rgba(255,255,255,.85);border-radius:50%;left:26px;top:44px}
+.post-art::after{content:"";position:absolute;left:0;right:0;bottom:-46px;height:120px;background:rgba(11,11,15,.28);border-radius:50% 50% 0 0;transform:rotate(-4deg)}
+.post-tag{position:absolute;z-index:2;left:18px;top:16px;padding:7px 13px;border-radius:999px;background:rgba(11,11,15,.72);font-size:12.5px;font-weight:700;letter-spacing:.08em}
+.post-body{padding:16px 18px 18px}
+.post-row{display:flex;align-items:center;gap:11px}
+.avatar{width:38px;height:38px;flex:none;border-radius:50%;background:conic-gradient(from 210deg,#ff5c7a,#ffb86b,#8b7cff,#ff5c7a);display:grid;place-items:center;font-weight:900;color:#171016}
+.post-name{font-weight:800;font-size:15px}.post-handle{color:var(--dim);font-size:13px}
+.post-cap{margin:13px 0 0;color:#d9d9e1;font-size:14.5px;line-height:1.5}
+.post-actions{display:flex;gap:18px;margin-top:15px;color:var(--pink2)}
+.float-card{position:absolute;background:rgba(26,26,34,.93);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:16px 18px;box-shadow:var(--shadow)}
+.fc-label{font-size:12px;font-weight:700;letter-spacing:.13em;color:var(--dim);text-transform:uppercase}
+.fc-title{margin-top:5px;font-weight:800;font-size:16.5px}
+.fc-cal{top:-2%;right:-14px;width:212px;animation:bob 6.2s ease-in-out -1.1s infinite}
+.fc-reel{left:-20px;bottom:36%;width:196px;animation:bob 7s ease-in-out -2.6s infinite}
+.fc-report{right:-12px;bottom:-26px;width:224px;animation:bob 7.8s ease-in-out -.7s infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-.4deg)}50%{transform:translateY(-9px) rotate(.4deg)}}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px}
+.cal-grid i{height:17px;border-radius:5px;background:rgba(255,255,255,.1)}
+.cal-grid i.on{background:linear-gradient(135deg,#ff5c7a,#ff8a5c)}.cal-grid i.alt{background:rgba(139,124,255,.75)}
+.reel-thumb{height:74px;border-radius:13px;margin-bottom:11px;position:relative;background:linear-gradient(140deg,#ffb86b,#ff5c7a 55%,#8b7cff)}
+.reel-thumb::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-38%,-50%);border-left:17px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent}
+.bars{display:flex;align-items:flex-end;gap:8px;height:58px;margin-top:13px}
+.bars i{flex:1;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,#ff8fa3,#ff5c7a)}
+.bars i:nth-child(2){background:linear-gradient(180deg,#c0b6ff,#8b7cff)}.bars i:nth-child(4){background:linear-gradient(180deg,#ffd09a,#ffb86b)}
+.stage-cap{position:absolute;left:0;bottom:-40px;white-space:nowrap;color:var(--dim);font-size:13px}
+.marquee{margin-top:64px;border-block:1px solid var(--line);background:rgba(255,255,255,.03);overflow:hidden;padding:18px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq-track{display:flex;width:max-content;animation:mq 26s linear infinite}
+.marquee:hover .mq-track{animation-play-state:paused}
+.mq-track span{display:inline-flex;align-items:center;gap:26px;padding-right:26px;font-size:19px;font-weight:800;letter-spacing:.06em;white-space:nowrap}
+.mq-track b{color:var(--pink);font-size:15px}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{scroll-margin-top:96px}
+.sec{padding:92px 0 8px}
+.kicker{margin:0 0 14px;color:var(--pink2);font-size:13.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+h2{margin:0;font-size:clamp(32px,4.4vw,50px);font-weight:900;line-height:1.12;letter-spacing:-.02em;max-width:720px}
+.lede{margin:18px 0 0;max-width:640px;color:var(--muted);font-size:18.5px;line-height:1.6}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+.card{position:relative;border-radius:26px;padding:34px 30px 36px;background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--pink),#ff8a5c)}
+.card:nth-child(2)::before{background:linear-gradient(90deg,var(--violet),var(--pink))}
+.card:nth-child(3)::before{background:linear-gradient(90deg,var(--amber),var(--pink))}
+.card::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;right:-90px;top:-90px;background:radial-gradient(circle,rgba(255,92,122,.22),transparent 68%);opacity:0;transition:opacity .3s}
+@media(hover:hover) and (pointer:fine){.card:hover{transform:translateY(-8px);border-color:rgba(255,143,163,.45);box-shadow:0 28px 56px rgba(0,0,0,.5)}.card:hover::after{opacity:1}}
+.card .num{position:absolute;top:22px;right:26px;font-size:44px;font-weight:900;color:rgba(255,255,255,.09)}
+.icon{width:58px;height:58px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(140deg,rgba(255,92,122,.28),rgba(255,138,92,.14));border:1px solid rgba(255,143,163,.4);color:var(--pink2)}
+.card:nth-child(2) .icon{background:linear-gradient(140deg,rgba(139,124,255,.3),rgba(255,92,122,.14));border-color:rgba(168,155,255,.45);color:#c6bcff}
+.card:nth-child(3) .icon{background:linear-gradient(140deg,rgba(255,184,107,.28),rgba(255,92,122,.14));border-color:rgba(255,199,138,.45);color:#ffcf9c}
+.card h3{margin:22px 0 0;font-size:29px;font-weight:800}
+.card .tag{margin:7px 0 0;color:var(--pink2);font-weight:700;font-size:15px}
+.card:nth-child(2) .tag{color:#c6bcff}.card:nth-child(3) .tag{color:#ffcf9c}
+.card ul{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:11px;color:#d5d5dd;font-size:15.5px;line-height:1.45}
+.card ul li{display:flex;gap:10px}.card ul svg{flex:none;margin-top:3px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.check-list{margin:34px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.check-list li{display:flex;gap:15px;align-items:flex-start;padding:17px 19px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--line);transition:background .2s,transform .2s}
+@media(hover:hover) and (pointer:fine){.check-list li:hover{background:rgba(255,255,255,.075);transform:translateX(5px)}}
+.tick{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,#ff5c7a,#ff8a5c);color:#171016}
+.check-list b{display:block;font-size:17px}.check-list span{display:block;margin-top:3px;color:var(--muted);font-size:15px;line-height:1.5}
+.dash{background:linear-gradient(165deg,#20202a,#14141b);border:1px solid rgba(255,255,255,.14);border-radius:30px;padding:28px;box-shadow:var(--shadow)}
+.dash-head{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.dash-title{font-weight:800;font-size:18px}
+.dash-pill{padding:7px 13px;border-radius:999px;background:rgba(255,92,122,.15);border:1px solid rgba(255,143,163,.45);color:var(--pink2);font-size:12.5px;font-weight:700;white-space:nowrap}
+.dash-rows{display:grid;gap:13px;margin-top:24px}
+.dash-row{display:flex;align-items:center;gap:14px;padding:15px 17px;border-radius:16px;background:rgba(255,255,255,.045);border:1px solid var(--line)}
+.dash-row .sw{flex:none;width:42px;height:42px;border-radius:12px}
+.dash-row b{display:block;font-size:15.5px}.dash-row span{display:block;color:var(--dim);font-size:13.5px;margin-top:2px}
+.dash-row .state{margin-left:auto;flex:none;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.08)}
+.dash-note{margin:20px 2px 0;color:var(--dim);font-size:13.5px;line-height:1.55}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:48px}
+.step{padding:30px 26px 32px;border-radius:24px;background:rgba(255,255,255,.04);border:1px solid var(--line);transition:transform .25s,background .25s}
+@media(hover:hover) and (pointer:fine){.step:hover{transform:translateY(-6px);background:rgba(255,255,255,.07)}}
+.step .n{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:18px;color:#171016;background:linear-gradient(140deg,#ff8fa3,#ff5c7a);box-shadow:0 10px 24px rgba(255,92,122,.35)}
+.step:nth-child(2) .n{background:linear-gradient(140deg,#c6bcff,#8b7cff)}
+.step:nth-child(3) .n{background:linear-gradient(140deg,#ffd09a,#ffb86b)}
+.step:nth-child(4) .n{background:linear-gradient(140deg,#fff,#ffb3c1)}
+.step h3{margin:20px 0 0;font-size:20px;font-weight:800}
+.step p{margin:10px 0 0;color:var(--muted);font-size:15px;line-height:1.58}
+.platforms{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:48px}
+.plat{border-radius:24px;padding:30px 26px;background:linear-gradient(165deg,var(--panel2),var(--panel));border:1px solid var(--line);transition:transform .25s,border-color .25s,box-shadow .25s}
+@media(hover:hover) and (pointer:fine){.plat:hover{transform:translateY(-4px);border-color:rgba(255,143,163,.55);box-shadow:0 24px 48px rgba(0,0,0,.5),0 0 30px rgba(255,92,122,.14)}}
+.plat .picon{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;color:#fff}
+.plat h3{margin:20px 0 0;font-size:21px;font-weight:800}
+.plat p{margin:9px 0 0;color:var(--muted);font-size:15px;line-height:1.55}
+.cta{margin-top:96px;position:relative;overflow:hidden;border-radius:36px;padding:64px 56px;background:linear-gradient(125deg,#ff5c7a,#ff7a59 52%,#ffb86b);color:#1d1016;box-shadow:0 34px 80px rgba(255,92,122,.32)}
+.cta::before{content:"";position:absolute;width:460px;height:460px;border:56px solid rgba(255,255,255,.2);border-radius:50%;right:-170px;top:-220px}
+.cta::after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;left:-90px;bottom:-130px;background:rgba(255,255,255,.22)}
+.cta-in{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr .75fr;gap:44px;align-items:center}
+.cta h2{color:#1d1016;max-width:560px}
+.cta p{margin:18px 0 0;font-size:18.5px;line-height:1.6;color:rgba(29,16,22,.82);max-width:540px;font-weight:500}
+.cta-actions{display:grid;gap:14px}.cta .btn{min-height:58px;font-size:18px}
+.cta small{text-align:center;color:rgba(29,16,22,.72);font-weight:600;font-size:13.5px}
+.faq{max-width:820px;margin-top:44px;display:grid;gap:14px}
+details{border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.04);padding:0 26px;transition:transform .22s ease,background-color .22s ease,border-color .22s ease,box-shadow .22s ease}
+details[open]{background:rgba(255,255,255,.065)}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:23px 0;border-radius:12px;font-size:18px;font-weight:700;transition:color .2s ease}
+summary::-webkit-details-marker{display:none}
+summary .plus{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,92,122,.16);color:var(--pink2);font-size:21px;transition:transform .22s ease,background-color .22s ease,color .22s ease,box-shadow .22s ease}
+details[open] summary .plus{transform:rotate(45deg)}
+details p{margin:0 0 24px;color:var(--muted);font-size:16px;line-height:1.65;max-width:680px}
+footer{margin-top:96px;border-top:1px solid var(--line);padding:44px 0 52px}
+.foot{display:flex;flex-wrap:wrap;gap:26px;align-items:center;justify-content:space-between}
+.foot .logo{font-size:24px}
+.foot-links{display:flex;flex-wrap:wrap;gap:24px;color:var(--muted);font-size:15px;font-weight:600}
+.foot-links a{position:relative;border-radius:6px;text-decoration:none;transition:color .2s ease,transform .2s ease,text-shadow .2s ease}
+.foot-links a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:999px;background:linear-gradient(90deg,var(--pink),#ff8a5c);box-shadow:0 0 12px rgba(255,92,122,.65);transform:scaleX(0);transform-origin:left;transition:transform .22s ease}
+.foot-note{margin:26px 0 0;color:var(--dim);font-size:15px;line-height:1.6}
+.mobile-cta{display:none}
+.toast{display:none;position:fixed;top:92px;left:18px;right:18px;max-width:480px;margin:0 auto;z-index:90;background:#fff;color:#15151b;border-radius:20px;padding:20px 22px;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.toast.show{display:block}
+.toast b{display:block;font-size:17px}.toast p{margin:7px 0 0;color:#4a4a55;font-size:15px;line-height:1.55}
+.toast button{margin-top:15px;width:100%}
+/* Interactive states: every button, link and FAQ toggle */
+@media(hover:hover) and (pointer:fine){
+.btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.btn-pink:hover{box-shadow:0 16px 38px rgba(255,92,122,.52),inset 0 0 0 1px rgba(255,255,255,.16)}
+.btn-ghost:hover{background:rgba(255,92,122,.14);border-color:rgba(255,143,163,.72);box-shadow:0 14px 34px rgba(255,92,122,.22)}
+.btn-black:hover{background:#242424;box-shadow:0 16px 36px rgba(0,0,0,.38),0 0 24px rgba(255,92,122,.18)}
+.btn-white:hover{background:#fff;box-shadow:0 16px 38px rgba(0,0,0,.34),0 0 26px rgba(255,255,255,.28)}
+.btn:hover .arr{transform:translateX(3px)}
+nav a:hover,.foot-links a:hover{color:#fff;transform:translateY(-2px);text-shadow:0 0 18px rgba(255,143,163,.55)}
+nav a:hover::after,.foot-links a:hover::after{transform:scaleX(1)}
+details:hover,details[open]:hover{transform:translateY(-2px);border-color:rgba(255,143,163,.48);background:rgba(255,92,122,.075);box-shadow:0 18px 42px rgba(0,0,0,.34),0 0 28px rgba(255,92,122,.12)}
+summary:hover{color:var(--pink2)}
+summary:hover .plus{background:var(--pink);color:#171016;transform:scale(1.08);box-shadow:0 8px 22px rgba(255,92,122,.42)}
+details[open] summary:hover .plus{transform:rotate(45deg) scale(1.08)}
+}
+.btn:active{transform:translateY(0) scale(.98);filter:brightness(.97)}
+.btn-pink:active{box-shadow:0 8px 22px rgba(255,92,122,.42)}
+.btn-ghost:active{background:rgba(255,92,122,.2);border-color:rgba(255,143,163,.82);box-shadow:0 8px 22px rgba(255,92,122,.18)}
+.btn-black:active{background:#050505;box-shadow:0 8px 20px rgba(0,0,0,.34)}
+.btn-white:active{background:#ffe4ea;box-shadow:0 8px 20px rgba(0,0,0,.28)}
+nav a:active,.foot-links a:active{color:var(--pink2);transform:translateY(0)}
+nav a:active::after,.foot-links a:active::after{transform:scaleX(1)}
+summary:active{color:var(--pink2)}
+summary:active .plus{transform:scale(.94)}
+details[open] summary:active .plus{transform:rotate(45deg) scale(.94)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--pink2);outline-offset:3px;box-shadow:0 0 0 6px rgba(255,92,122,.22)}
+.btn:focus-visible .arr{transform:translateX(3px)}
+nav a:focus-visible::after,.foot-links a:focus-visible::after{transform:scaleX(1)}
+@media(prefers-reduced-motion:reduce){
+.btn:hover,.btn:active,nav a:hover,nav a:active,.foot-links a:hover,.foot-links a:active,details:hover,.btn:hover .arr,.btn:focus-visible .arr{transform:none}
+summary:hover .plus,summary:active .plus{transform:none}
+details[open] summary:hover .plus,details[open] summary:active .plus{transform:rotate(45deg)}
+}
+/* LUMA animations: flowing pink gradient, icon tilt, fade-up */
+.btn .arr{transition:transform .25s cubic-bezier(.22,.61,.36,1)}
+.card .num{transition:transform .3s cubic-bezier(.22,.61,.36,1),color .3s ease}
+.card .icon,.plat .picon,.step .n{transition:transform .3s cubic-bezier(.22,.61,.36,1),box-shadow .3s ease}
+.marquee:focus-within .mq-track{animation-play-state:paused}
+@media(hover:hover) and (pointer:fine){
+.btn:hover .arr{transform:translateX(4px)}
+.card:hover .icon{transform:rotate(-6deg) scale(1.08);box-shadow:0 12px 26px rgba(255,92,122,.28)}
+.card:hover .num{transform:translateY(-3px) scale(1.07);color:rgba(255,143,163,.22)}
+.plat:hover .picon{transform:rotate(-6deg) scale(1.08);box-shadow:0 12px 26px rgba(0,0,0,.4)}
+.step:hover .n{transform:rotate(-6deg) scale(1.1)}
+}
+.btn:focus-visible .arr{transform:translateX(4px)}
+/* Fade-up: visible by default; JS adds .reveal-in once, near the viewport, then removes it */
+.reveal-in{animation:revealUp .7s cubic-bezier(.22,.61,.36,1) both;animation-delay:var(--rd,0ms)}
+@keyframes revealUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@media print{.reveal-in{animation:none}.btn-pink,.phone,.float-card,.mq-track{animation:none}}
+@media(prefers-reduced-motion:reduce){
+.btn-pink,.phone,.float-card,.mq-track,.reveal-in{animation:none}
+.card:hover .icon,.card:hover .num,.plat:hover .picon,.step:hover .n{transform:none}
+}
+@media(max-width:980px){nav{display:none}.hero{grid-template-columns:1fr;gap:70px;padding-top:56px}.stage{min-height:540px;max-width:560px;width:100%;margin:0 auto}.cards{grid-template-columns:1fr}.split{grid-template-columns:1fr;gap:40px}.steps,.platforms{grid-template-columns:repeat(2,1fr)}.cta{padding:48px 34px}.cta-in{grid-template-columns:1fr}}
+@media(max-width:640px){.wrap{padding:0 20px}.logo{font-size:24px}.header-in{padding-top:13px;padding-bottom:13px}.hero{padding-top:44px;gap:64px}h1{font-size:clamp(40px,11.5vw,52px)}.hero-ctas .btn{flex:1 1 100%}.stage{min-height:520px}.fc-cal{width:176px}.fc-reel{width:164px;left:0;bottom:34%}.fc-cal{right:0}.fc-report{right:0;bottom:-14px}.fc-report{width:188px}.phone{width:min(262px,68vw)}.post-art{height:252px}.sec{padding-top:70px}.steps,.platforms{grid-template-columns:1fr}.cta{margin-top:74px;padding:42px 26px;border-radius:30px}footer{margin-top:74px;padding-bottom:118px}.mobile-cta{display:flex;gap:11px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:13px 16px calc(13px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:rgba(11,11,15,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line)}.mobile-cta .btn{flex:1;min-height:52px;padding:13px 14px;font-size:16px}.toast{top:84px}.eyebrow{font-size:11.5px;letter-spacing:.1em;padding:8px 13px}}
+</style>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"></div>
+<div class="sample-bar">Concept sample &middot; Sample brand, not a real client</div>
+<header><div class="wrap header-in">
+<div class="logo" aria-label="LUMA">LUMA</div>
+<nav aria-label="Page sections"><a href="#process">Process</a><a href="#included">What&rsquo;s included</a><a href="#platforms">Platforms</a><a href="#faq">FAQ</a></nav>
+<button class="btn btn-pink btn-sm" type="button" data-sample="Book a call">Book a call</button>
+</div></header>
+<main>
+<div class="wrap"><section class="hero" aria-label="Introduction">
+<div>
+<p class="eyebrow"><i aria-hidden="true"></i>SOCIAL MEDIA MANAGEMENT &mdash; TORONTO</p>
+<h1>Your social, <span class="glow">handled.</span><br />From idea to <span class="grad">report.</span></h1>
+<p class="subtext">Strategy, content, posting, community and reporting for brands that need a small but mighty team, without hiring one.</p>
+<div class="hero-ctas"><button class="btn btn-pink" type="button" data-sample="Book a call">Book a call <span class="arr" aria-hidden="true">&rarr;</span></button><a class="btn btn-ghost" href="#included">See what&rsquo;s included</a></div>
+<p class="hero-note">One team for the whole month &mdash; planned, posted and reported.</p>
+<ul class="chips">
+<li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ff8fa3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Strategy</li>
+<li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ff8fa3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Content</li>
+<li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ff8fa3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Community</li>
+<li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ff8fa3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Reporting</li>
+</ul>
+</div>
+<div class="stage" aria-label="Illustrative mockups of a post, content calendar, Reel and monthly report">
+<div class="ring" aria-hidden="true"></div>
+<div class="phone" aria-hidden="true"><div class="phone-screen">
+<div class="post-art"><span class="post-tag">NEW POST</span></div>
+<div class="post-body"><div class="post-row"><div class="avatar">L</div><div><div class="post-name">LUMA Studio</div><div class="post-handle">@luma.sample</div></div></div>
+<p class="post-cap">Planned, designed and posted &mdash; your feed, looked after every week.</p>
+<div class="post-actions">
+<svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.7C6.4 16.9 3 13.6 3 10.2 3 7.7 4.9 5.8 7.3 5.8c1.8 0 3.6 1 4.7 2.6 1.1-1.6 2.9-2.6 4.7-2.6 2.4 0 4.3 1.9 4.3 4.4 0 3.4-3.4 6.7-9 10.5Z"/></svg>
+<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4c-1.5 0-3-.4-4.2-1.1L3 20l1.3-5.1A8.4 8.4 0 1 1 21 11.5Z"/></svg>
+<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+</div></div></div></div>
+<div class="float-card fc-cal" aria-hidden="true"><div class="fc-label">Content calendar</div><div class="fc-title">Month planned</div><div class="cal-grid"><i></i><i class="on"></i><i></i><i class="alt"></i><i></i><i class="on"></i><i></i><i class="alt"></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i class="alt"></i></div></div>
+<div class="float-card fc-reel" aria-hidden="true"><div class="reel-thumb"></div><div class="fc-label">Reels &amp; video</div><div class="fc-title">Short-form, sorted</div></div>
+<div class="float-card fc-report" aria-hidden="true"><div class="fc-label">Monthly report</div><div class="fc-title">Results, in plain words</div><div class="bars"><i style="height:38%"></i><i style="height:58%"></i><i style="height:47%"></i><i style="height:76%"></i><i style="height:100%"></i></div></div>
+<p class="stage-cap">Illustrative mockups &mdash; not client work</p>
+</div>
+</section></div>
+
+<div class="marquee" aria-hidden="true"><div class="mq-track">
+<span>INSTAGRAM <b>&#10022;</b> FACEBOOK <b>&#10022;</b> TIKTOK <b>&#10022;</b> LINKEDIN <b>&#10022;</b> STRATEGY <b>&#10022;</b> CONTENT <b>&#10022;</b> COMMUNITY <b>&#10022;</b> REPORTING <b>&#10022;</b></span>
+<span>INSTAGRAM <b>&#10022;</b> FACEBOOK <b>&#10022;</b> TIKTOK <b>&#10022;</b> LINKEDIN <b>&#10022;</b> STRATEGY <b>&#10022;</b> CONTENT <b>&#10022;</b> COMMUNITY <b>&#10022;</b> REPORTING <b>&#10022;</b></span>
+</div></div>
+
+<div class="wrap">
+<section class="sec" id="process">
+<p class="kicker">How it works</p>
+<h2>Plan. Create. Report.<br />Every single month.</h2>
+<p class="lede">No scrambling for ideas the night before a post is due. A clear rhythm your whole team can see &mdash; and a report that shows what it did.</p>
+<div class="cards">
+<article class="card"><span class="num" aria-hidden="true">01</span>
+<div class="icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+<h3>Plan</h3><p class="tag">Strategy and content calendar</p>
+<ul>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ff8fa3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Monthly themes tied to your offers and seasons</li>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ff8fa3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>A calendar you approve before anything posts</li>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ff8fa3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Platforms chosen for your audience, not by habit</li>
+</ul></article>
+<article class="card"><span class="num" aria-hidden="true">02</span>
+<div class="icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="m2 2 7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg></div>
+<h3>Create</h3><p class="tag">Posts, Reels and captions</p>
+<ul>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c6bcff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Designed posts and short-form video, on brand</li>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c6bcff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Captions written in your voice, ready to publish</li>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c6bcff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Scheduled and posted for you, on time</li>
+</ul></article>
+<article class="card"><span class="num" aria-hidden="true">03</span>
+<div class="icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15v3M12 10v8M17 6v12"/></svg></div>
+<h3>Report</h3><p class="tag">Monthly results summary</p>
+<ul>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffcf9c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>What was posted, and how it performed</li>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffcf9c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Plain-words takeaways, no jargon wall</li>
+<li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffcf9c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Next month&rsquo;s plan shaped by what worked</li>
+</ul></article>
+</div>
+</section>
+
+<section class="sec" id="included"><div class="split">
+<div>
+<p class="kicker">What&rsquo;s included</p>
+<h2>Everything your feed needs. Nothing it doesn&rsquo;t.</h2>
+<p class="lede">Calendar, posts and Reels, community, report &mdash; one monthly rhythm, handled end to end.</p>
+<ul class="check-list">
+<li><span class="tick"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Content calendar</b><span>The month mapped out in advance, approved by you.</span></div></li>
+<li><span class="tick"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Posts &amp; Reels</b><span>Design, captions and short-form video, ready to publish.</span></div></li>
+<li><span class="tick"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Community care</b><span>Comments and messages answered in your tone.</span></div></li>
+<li><span class="tick"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Monthly report</b><span>A clear summary of the month, and what comes next.</span></div></li>
+</ul>
+</div>
+<div class="dash" aria-label="Illustrative view of a monthly content board">
+<div class="dash-head"><div class="dash-title">This month at a glance</div><span class="dash-pill">ILLUSTRATIVE</span></div>
+<div class="dash-rows">
+<div class="dash-row"><span class="sw" style="background:linear-gradient(140deg,#ff5c7a,#ff8a5c)"></span><div><b>Calendar approved</b><span>Themes, dates and formats set</span></div><span class="state">Done</span></div>
+<div class="dash-row"><span class="sw" style="background:linear-gradient(140deg,#8b7cff,#ff5c7a)"></span><div><b>Posts &amp; Reels in production</b><span>Design, captions, short-form cuts</span></div><span class="state">In progress</span></div>
+<div class="dash-row"><span class="sw" style="background:linear-gradient(140deg,#ffb86b,#ff5c7a)"></span><div><b>Community replies</b><span>Comments and DMs looked after</span></div><span class="state">Daily</span></div>
+<div class="dash-row"><span class="sw" style="background:linear-gradient(140deg,#fff,#ffb3c1)"></span><div><b>Report &amp; next plan</b><span>Plain-words summary at month end</span></div><span class="state">Monthly</span></div>
+</div>
+<p class="dash-note">Illustrative board for this concept sample &mdash; a real engagement would show your own calendar and content here.</p>
+</div>
+</div></section>
+
+<section class="sec" id="steps">
+<p class="kicker">Getting started</p>
+<h2>From first call to first post, in four steps.</h2>
+<div class="steps">
+<article class="step"><div class="n">1</div><h3>Discover</h3><p>A short call about your brand, your audience and what social should do for the business.</p></article>
+<article class="step"><div class="n">2</div><h3>Plan</h3><p>You receive the first content calendar &mdash; themes, formats and dates &mdash; to approve or adjust.</p></article>
+<article class="step"><div class="n">3</div><h3>Create &amp; post</h3><p>Content is designed, written and scheduled. Community replies are handled as they come in.</p></article>
+<article class="step"><div class="n">4</div><h3>Report &amp; refine</h3><p>At month end you get the summary, the lessons, and the plan for what comes next.</p></article>
+</div>
+</section>
+
+<section class="sec" id="platforms">
+<p class="kicker">Platforms</p>
+<h2>Where your audience already is.</h2>
+<p class="lede">Instagram &middot; Facebook &middot; TikTok &middot; LinkedIn &mdash; managed as one connected presence, not four separate chores.</p>
+<div class="platforms">
+<article class="plat"><div class="picon" style="background:linear-gradient(140deg,#f9a03f,#e1306c 55%,#833ab4)"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg></div><h3>Instagram</h3><p>Feed posts, Reels and Stories that keep the grid alive and on brand.</p></article>
+<article class="plat"><div class="picon" style="background:linear-gradient(140deg,#2d8cff,#1457c8)"><svg width="27" height="27" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 1-1h2.5V2.5H14c-2.8 0-4 2-4 4.3v1.7H7.5V12H10v9.5h4V12h2.7l.5-3.5H14Z"/></svg></div><h3>Facebook</h3><p>Page content and community care for the audience that still lives there.</p></article>
+<article class="plat"><div class="picon" style="background:linear-gradient(140deg,#25f4ee,#16161d 52%,#fe2c55)"><svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.4 2.1 1.8 3.6 4 3.9v3c-1.6 0-3-.5-4-1.3v6.6c0 3.4-2.4 5.8-5.7 5.8A5.6 5.6 0 0 1 5.3 15c0-3.2 2.6-5.7 6-5.5v3.1c-1.6-.3-3 .8-3 2.4 0 1.4 1.1 2.5 2.6 2.5 1.6 0 2.7-1.2 2.7-3V3h3Z"/></svg></div><h3>TikTok</h3><p>Short-form video planned around hooks, trends and your offer.</p></article>
+<article class="plat"><div class="picon" style="background:linear-gradient(140deg,#1a9be0,#0a4d8c)"><svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.49 2.49 0 1 1 0 4.98 2.49 2.49 0 0 1 0-4.98ZM3 9h4v12H3V9Zm6 0h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.7 4.8 6.1V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9V9Z"/></svg></div><h3>LinkedIn</h3><p>Credible, consistent presence for brands that sell to businesses.</p></article>
+</div>
+</section>
+
+<section class="cta" id="rate-card" aria-label="Ask for the rate card"><div class="cta-in">
+<div><h2>Ready for a feed that runs itself?</h2><p>Tell us where you post today and where you want to be. We&rsquo;ll send the rate card and the right starting plan for your brand.</p></div>
+<div class="cta-actions">
+<button class="btn btn-black" type="button" data-sample="Ask for rate card">Ask for rate card <span class="arr" aria-hidden="true">&rarr;</span></button>
+<button class="btn btn-white" type="button" data-sample="Book a call">Book a call</button>
+<small>Strategy &middot; Content &middot; Community &middot; Reporting</small>
+</div>
+</div></section>
+
+<section class="sec" id="faq">
+<p class="kicker">Questions</p>
+<h2>Before you ask.</h2>
+<div class="faq">
+<details><summary>Do I approve content before it posts?<span class="plus" aria-hidden="true">+</span></summary><p>Yes. The monthly calendar is shared for approval first, so themes, captions and dates are agreed before anything goes live.</p></details>
+<details><summary>Which platforms do you manage?<span class="plus" aria-hidden="true">+</span></summary><p>Instagram, Facebook, TikTok and LinkedIn. The mix is chosen around where your audience actually is &mdash; not every brand needs all four.</p></details>
+<details><summary>What do I receive each month?<span class="plus" aria-hidden="true">+</span></summary><p>A planned calendar, published posts and Reels, community replies handled, and a monthly results summary in plain words with the next plan.</p></details>
+<details><summary>How do I see pricing?<span class="plus" aria-hidden="true">+</span></summary><p>Ask for the rate card and you&rsquo;ll get the current packages for your platform mix and posting rhythm, with no obligation.</p></details>
+</div>
+</section>
+</div>
+</main>
+
+<footer><div class="wrap">
+<div class="foot">
+<div class="logo" aria-label="LUMA">LUMA</div>
+<div class="foot-links"><a href="#process">Process</a><a href="#included">What&rsquo;s included</a><a href="#platforms">Platforms</a><a href="#faq">FAQ</a></div>
+</div>
+<p class="foot-note">Concept sample designed by Bilal Ghazali. Sample brand, not a real client.</p>
+</div></footer>
+
+<div class="mobile-cta">
+<button class="btn btn-pink" type="button" data-sample="Book a call">Book a call</button>
+<button class="btn btn-ghost" type="button" data-sample="Ask for rate card">Rate card</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+<b id="toast-title">Sample page</b>
+<p>This is a concept sample, so booking and rate-card requests aren&rsquo;t connected here. On a live site, this button would open the real booking or request form.</p>
+<button class="btn btn-black btn-sm" type="button" id="toast-close">Got it</button>
+</div>
+
+<script>
+(function(){
+var toast=document.getElementById('toast'),title=document.getElementById('toast-title'),timer=null;
+function show(label){title.textContent=label+' — sample only';toast.classList.add('show');if(timer)clearTimeout(timer);timer=setTimeout(function(){toast.classList.remove('show');},7000);}
+var btns=document.querySelectorAll('[data-sample]');
+for(var i=0;i<btns.length;i++){btns[i].addEventListener('click',function(){show(this.getAttribute('data-sample'));});}
+document.getElementById('toast-close').addEventListener('click',function(){toast.classList.remove('show');if(timer)clearTimeout(timer);});
+/* Fade-up on scroll, visible-by-default: content is never hidden unless JS
+   adds .reveal-in as an element approaches the viewport, and the class is
+   removed when the one-shot animation ends. Skipped for reduced motion,
+   tall (full-page capture) viewports, and cancelled if the viewport grows. */
+(function(){
+if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+if(!('IntersectionObserver' in window))return;
+if(window.innerHeight>1600)return;
+var els=document.querySelectorAll('.sec .kicker,.sec h2,.sec .lede,.card,.check-list li,.dash,.step,.plat,.cta,details');
+if(!els.length)return;
+var io=new IntersectionObserver(function(entries){
+for(var i=0;i<entries.length;i++){
+var e=entries[i];
+if(!e.isIntersecting)continue;
+io.unobserve(e.target);
+if(window.innerHeight>1600)continue;
+var sibs=e.target.parentNode?e.target.parentNode.children:[],idx=0;
+for(var j=0;j<sibs.length;j++){if(sibs[j]===e.target){idx=j;break;}}
+e.target.style.setProperty('--rd',Math.min(idx*70,280)+'ms');
+e.target.classList.add('reveal-in');
+(function(el){setTimeout(function(){el.classList.remove('reveal-in');el.style.removeProperty('--rd');},1250);})(e.target);
+}
+},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+for(var k=0;k<els.length;k++)io.observe(els[k]);
+window.addEventListener('resize',function(){
+if(window.innerHeight>1600){
+io.disconnect();
+var live=document.querySelectorAll('.reveal-in');
+for(var m=0;m<live.length;m++){live[m].classList.remove('reveal-in');live[m].style.removeProperty('--rd');}
+}
+});
+})();
+})();
+</script>
+</body>
+</html>
